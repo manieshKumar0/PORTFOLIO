@@ -1,0 +1,150 @@
+.about {
+  position: relative;
+  padding: 140px 48px;
+  overflow: hidden;
+}
+
+.about-watermark {
+  position: absolute;
+  right: 0;
+  top: 30px;
+  font-family: 'Bodoni Moda', serif;
+  font-size: clamp(80px, 15vw, 220px);
+}
+
+.about-grid {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+/* ─── Photo side ─── */
+.about-photo-wrapper {
+  position: relative;
+}
+
+.about-photo-border {
+  position: absolute;
+  inset: -1px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about-photo-clip {
+  position: relative;
+  width: 100%;
+  height: 520px;
+  z-index: 1;
+  overflow: hidden;
+  background: var(--panel);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-photo-clip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-photo-placeholder {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  text-align: center;
+  padding: 20px;
+}
+
+.about-photo-badge {
+  position: absolute;
+  left: 24px;
+  bottom: -16px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  padding: 10px 18px;
+  z-index: 2;
+}
+
+/* ─── Content side ─── */
+.about-heading {
+  font-family: 'Bodoni Moda', serif;
+  font-weight: 900;
+  font-size: clamp(40px, 4.6vw, 64px);
+  line-height: 1.04;
+  margin-top: 22px;
+}
+
+.about-heading em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.about-bio {
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--muted);
+  margin-top: 28px;
+  max-width: 560px;
+}
+
+/* ─── Stats ─── */
+.stats-row {
+  display: flex;
+  gap: 56px;
+  margin-top: 48px;
+}
+
+.stat-value {
+  font-family: 'Bodoni Moda', serif;
+  font-weight: 900;
+  font-size: 56px;
+  color: var(--ink);
+}
+
+.stat-label {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* ─── Skill bars ─── */
+.about-bars {
+  margin-top: 52px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  max-width: 560px;
+}
+
+.bar-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  margin-bottom: 10px;
+}
+
+.bar-percent {
+  color: var(--accent);
+}
+
+.bar-track {
+  height: 3px;
+  background: var(--line);
+}
+
+.bar-fill {
+  height: 3px;
+  width: 0;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}

@@ -1,0 +1,157 @@
+.contact {
+  position: relative;
+  padding: 150px 48px 60px;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+}
+
+.contact-glow {
+  position: absolute;
+  left: 50%;
+  top: -30%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 900px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow) 0%, transparent 60%);
+  animation: pulseGlow 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.contact-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+}
+
+.contact-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: var(--accent);
+}
+
+.contact-label-line {
+  display: inline-block;
+  width: 40px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.contact-cta-big {
+  font-family: 'Bodoni Moda', serif;
+  font-weight: 900;
+  font-size: clamp(52px, 7.4vw, 110px);
+  line-height: 0.95;
+  margin-top: 30px;
+}
+
+.contact-cta-italic {
+  font-family: 'Bodoni Moda', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(40px, 5.6vw, 84px);
+  line-height: 1;
+  margin-top: 10px;
+  color: var(--accent);
+}
+
+/* ─── Buttons ─── */
+.contact-buttons {
+  margin-top: 52px;
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.contact-btn-primary {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  background: var(--accent);
+  color: #fff;
+  padding: 18px 36px;
+  box-shadow: 0 0 40px color-mix(in srgb, var(--accent) 40%, transparent);
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.contact-btn-primary:hover {
+  box-shadow: 0 0 70px color-mix(in srgb, var(--accent) 80%, transparent);
+  transform: translateY(-3px);
+  color: #fff;
+}
+
+.contact-btn-secondary {
+  display: inline-block;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  border: 1px solid color-mix(in srgb, var(--ink) 60%, transparent);
+  color: var(--ink);
+  padding: 18px 36px;
+  transition: background 0.3s;
+}
+
+.contact-btn-secondary:hover {
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+/* ─── Socials ─── */
+.contact-socials {
+  margin-top: 64px;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.social-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 20px;
+  transition: border-color 0.3s, color 0.3s, transform 0.3s;
+}
+
+.social-circle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-4px);
+}
+
+/* ─── Footer ─── */
+.footer-bar {
+  margin-top: 90px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+}
+
+.footer-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: pulseGlow 2s infinite;
+}

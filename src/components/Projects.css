@@ -1,0 +1,137 @@
+.projects {
+  position: relative;
+  padding: 80px 48px 140px 48px;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+}
+
+.projects-watermark {
+  position: absolute;
+  right: 0;
+  top: 30px;
+  font-family: 'Bodoni Moda', serif;
+  font-size: clamp(80px, 15vw, 200px);
+}
+
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 110px;
+  margin-top: 80px;
+}
+
+.projects-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.projects-card.rtl {
+  direction: rtl;
+}
+
+.projects-card.rtl > * {
+  direction: ltr;
+}
+
+/* ─── Image side ─── */
+.project-img-wrapper {
+  position: relative;
+}
+
+.project-img-border {
+  position: absolute;
+  inset: -1px;
+  transform: translate(16px, 16px);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  pointer-events: none;
+}
+
+.project-img-slot {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  background: var(--panel);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.project-img-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.projects-card:hover .project-img-slot img {
+  transform: scale(1.05);
+}
+
+.project-num-overlay {
+  position: absolute;
+  right: -14px;
+  top: -26px;
+  font-family: 'Bodoni Moda', serif;
+  font-weight: 900;
+  font-size: 80px;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--accent) 70%, transparent);
+  pointer-events: none;
+}
+
+/* ─── Content side ─── */
+.project-tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.project-tag {
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  padding: 6px 12px;
+}
+
+.project-title {
+  font-family: 'Bodoni Moda', serif;
+  font-weight: 900;
+  font-size: clamp(32px, 3.4vw, 46px);
+  line-height: 1.05;
+  margin-top: 22px;
+}
+
+.project-title-dot {
+  color: var(--accent);
+}
+
+.project-desc {
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--muted);
+  margin-top: 18px;
+  max-width: 480px;
+}
+
+.project-cta {
+  display: inline-block;
+  margin-top: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  background: var(--accent);
+  color: #fff;
+  padding: 14px 26px;
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.project-cta:hover {
+  box-shadow: 0 0 50px color-mix(in srgb, var(--accent) 70%, transparent);
+  transform: translateY(-3px);
+  color: #fff;
+}
