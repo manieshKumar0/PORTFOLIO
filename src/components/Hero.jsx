@@ -1,5 +1,8 @@
-import { marqueeItems } from "../data/portfolioData";
+import { useState, useRef, useEffect } from 'react';
 import "./Hero.css";
+import { socials } from "../data/portfolioData";
+import ScrambleText from "./ScrambleText";
+import ScrambleLoop from "./ScrambleLoop";
 
 const EMBERS = [
   {
@@ -44,7 +47,100 @@ const EMBERS = [
   },
 ];
 
-export default function Hero() {
+export default function Hero({ toggleTheme, themeGlyph }) {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
+  const audioRef = useRef(null);
+
+  const tracks = [
+    { title: 'Track 1', src: '/assets/song1.webm' },
+    { title: 'Track 2', src: '/assets/song2.webm' },
+    { title: 'Track 3', src: '/assets/song3.webm' }
+  ];
+
+  const togglePlay = () => {
+    if (isPlaying) {
+      audioRef.current.pause();
+    } else {
+      audioRef.current.play();
+    }
+    setIsPlaying(!isPlaying);
+  };
+
+  // Drag logic for tone arm
+  const toneArmRef = useRef(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [dragAngle, setDragAngle] = useState(null);
+
+  const handlePointerDown = (e) => {
+    setIsDragging(true);
+    e.target.setPointerCapture(e.pointerId);
+  };
+
+  const handlePointerMove = (e) => {
+    if (!isDragging || !toneArmRef.current) return;
+    
+    // Calculate angle relative to the pivot (top-right area)
+    const rect = toneArmRef.current.getBoundingClientRect();
+    const pivotX = rect.left + 25; // 25px is the transform-origin x
+    const pivotY = rect.top + 25;  // 25px is the transform-origin y
+    
+    const dx = e.clientX - pivotX;
+    const dy = e.clientY - pivotY;
+    
+    // atan2 gives angle in radians from positive x-axis. 
+    // Downwards is +y, Right is +x.
+    let angle = Math.atan2(dy, dx) * (180 / Math.PI);
+    // Convert to angle relative to straight down (90 degrees)
+    angle = angle - 90;
+    
+    // Constrain angle between -25 (paused) and +25 (playing)
+    if (angle < -25) angle = -25;
+    if (angle > 25) angle = 25;
+    
+    setDragAngle(angle);
+  };
+
+  const handlePointerUp = (e) => {
+    if (!isDragging) return;
+    setIsDragging(false);
+    e.target.releasePointerCapture(e.pointerId);
+    
+    // If dragged past 0 degrees, snap to play, else pause
+    if (dragAngle !== null) {
+      if (dragAngle > 0 && !isPlaying) {
+        togglePlay();
+      } else if (dragAngle <= 0 && isPlaying) {
+        togglePlay();
+      }
+    }
+    setDragAngle(null);
+  };
+
+  const prevTrack = () => {
+    const prevIndex = (currentTrackIndex - 1 + tracks.length) % tracks.length;
+    setCurrentTrackIndex(prevIndex);
+    if (isPlaying) {
+      setTimeout(() => {
+        if (audioRef.current) audioRef.current.play();
+      }, 50);
+    }
+  };
+
+  const nextTrack = () => {
+    const nextIndex = (currentTrackIndex + 1) % tracks.length;
+    setCurrentTrackIndex(nextIndex);
+    if (isPlaying) {
+      setTimeout(() => {
+        if (audioRef.current) audioRef.current.play();
+      }, 50);
+    }
+  };
+
+  const handleEnded = () => {
+    nextTrack();
+  };
+
   return (
     <section id="home" className="hero">
       {/* Glow orbs */}
@@ -52,26 +148,111 @@ export default function Hero() {
       <div className="hero-glow-2" />
 
       <div className="hero-inner">
-        {/* Art: ring + photo */}
-        <div className="hero-art" data-hero-art="1">
+        {/* Vinyl record */}
+        <div className={`hero-art ${isPlaying ? 'is-playing' : 'is-paused'}`} data-hero-art="1">
+          {/* Outer dashed ring */}
           <div className="hero-ring" />
-          <div className="hero-photo-wrap">
-            <img src="/assets/katana-girl.jpg" alt="katana artwork" />
+
+          {/* Spinning vinyl body */}
+          <div className="vinyl-body">
+            {/* Album art */}
+            <img
+              src="/assets/katana-girl.jpg"
+              alt="katana artwork"
+              className="vinyl-art"
+            />
+            {/* Gradient overlay */}
             <div className="hero-photo-overlay" />
+
+            {/* Vinyl grooves */}
+            <div className="vinyl-grooves" />
+          </div>
+
+          {/* Theme toggle in the spindle hole */}
+          <div className="vinyl-label">
+            <button
+              className="vinyl-spindle theme-toggle"
+              onClick={toggleTheme}
+              title="Toggle light / dark"
+            >
+              {themeGlyph}
+            </button>
+          </div>
+
+          {/* Tone Arm */}
+          <div className="tone-arm-container" ref={toneArmRef}>
+            <div 
+              className="tone-arm" 
+              style={{
+                transform: dragAngle !== null ? `rotate(${dragAngle}deg)` : undefined,
+                transition: isDragging ? 'none' : 'transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)'
+              }}
+            >
+              <div className="tone-arm-pivot" />
+              <div className="tone-arm-stick">
+                <div 
+                  className="tone-arm-head" 
+                  onPointerDown={handlePointerDown}
+                  onPointerMove={handlePointerMove}
+                  onPointerUp={handlePointerUp}
+                  onPointerCancel={handlePointerUp}
+                  title="Drag to play/pause"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="vinyl-controls">
+            <button className="vinyl-btn" onClick={prevTrack} title="Previous Track">
+              {'⏮'}
+            </button>
+            <button className="vinyl-btn" onClick={togglePlay} title={isPlaying ? "Pause" : "Play"}>
+              {isPlaying ? '⏸' : '▶'}
+            </button>
+            <button className="vinyl-btn" onClick={nextTrack} title="Next Track">
+              {'⏭'}
+            </button>
           </div>
         </div>
 
+        <audio 
+          ref={audioRef}
+          src={tracks[currentTrackIndex].src}
+          onEnded={handleEnded}
+        />
+
         {/* Headline */}
-        <div className="hero-headline">
+        <div className="hero-headline" data-scroll-3d="0.5">
           <div className="hero-subtitle">
             <span className="hero-subtitle-line" />
-            AI / ML ENGINEER
+            <ScrambleText
+              text="AI / ML ENGINEER"
+              initialText="エーアイ / エムエル エンジニア"
+              delay={800}
+            />
           </div>
           <div className="hero-name" style={{ fontSize: "150px" }}>
-            MANIESH
+            <ScrambleText
+              text="MANIESH"
+              initialText="マニーシュ"
+              delay={1500}
+            />
+            <br />
           </div>
           <div className="hero-tagline">
-            teaches machines <span className="hero-sheen">to see.</span>
+            teaches machines <span className="hero-sheen">to </span>
+            <ScrambleLoop
+              className="hero-sheen"
+              words={[
+                "see.",
+                "think.",
+                "learn.",
+                "perceive.",
+                "adapt.",
+                "evolve.",
+              ]}
+              interval={5000}
+            />
           </div>
           <div className="hero-desc">
             Crafting state-of-the-art computer vision models, scalable
@@ -120,27 +301,6 @@ export default function Hero() {
         <div className="kanji-rail-line" />
         <div className="kanji-rail-text">機械学習・深層学習</div>
         <div className="kanji-rail-line" />
-      </div>
-
-      {/* Marquee */}
-      <div className="marquee-strip">
-        <div className="marquee-track">
-          {[0, 1].map((setIdx) => (
-            <div className="marquee-set" key={setIdx}>
-              {marqueeItems.map((item, i) => (
-                <span key={i}>
-                  {item}
-                  {i < marqueeItems.length - 1 && (
-                    <span className="marquee-diamond"> ◆ </span>
-                  )}
-                  {i === marqueeItems.length - 1 && (
-                    <span className="marquee-diamond"> ◆</span>
-                  )}
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );

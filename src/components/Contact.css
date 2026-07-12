@@ -57,7 +57,7 @@
   font-size: clamp(40px, 5.6vw, 84px);
   line-height: 1;
   margin-top: 10px;
-  color: var(--accent);
+  color: var(--ink);
 }
 
 /* ─── Buttons ─── */
@@ -136,9 +136,11 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  color: var(--muted);
+  font-family: 'Shippori Mincho', serif;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 0.05em;
+  color: var(--ink);
 }
 
 .footer-status {
@@ -155,3 +157,4 @@
   box-shadow: 0 0 8px var(--accent);
   animation: pulseGlow 2s infinite;
 }
+

@@ -1,12 +1,13 @@
 import { projects } from "../data/portfolioData";
+import ScrambleText from "./ScrambleText";
 import "./Projects.css";
 
 export default function Projects() {
   return (
     <section id="projects" className="projects">
       {/* Parallax watermark */}
-      <div className="projects-watermark watermark" data-parallax="0.06">
-        WORKS
+      <div className="projects-watermark watermark" data-parallax="0.04">
+        <ScrambleText text="WORKS" initialText="ワークス" delay={400} />
       </div>
 
       <div style={{ maxWidth: 1280, margin: "0 auto" }}>
@@ -14,7 +15,10 @@ export default function Projects() {
           PROJECTS — 作品
         </div>
         <div className="section-heading" data-reveal="100">
-          Selected <em>works.</em>
+          Selected{" "}
+          <em>
+            <ScrambleText text="works." initialText="ワークス。" delay={700} />
+          </em>
         </div>
 
         <div className="projects-list">

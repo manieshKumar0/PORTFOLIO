@@ -45,23 +45,3 @@
   border-bottom-color: var(--accent);
 }
 
-.theme-toggle {
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  font-size: 16px;
-  user-select: none;
-  background: none;
-  color: var(--ink);
-  transition: border-color 0.3s, color 0.3s;
-}
-
-.theme-toggle:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}

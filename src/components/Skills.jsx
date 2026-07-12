@@ -1,5 +1,6 @@
 import { skills } from "../data/portfolioData";
 import React from "react";
+import ScrambleText from "./ScrambleText";
 import {
   SiPython,
   SiPytorch,
@@ -45,7 +46,14 @@ export default function Skills() {
         </div>
         <div className="skills-header" data-reveal="100">
           <div className="section-heading">
-            The <em>arsenal.</em>
+            The{" "}
+            <em>
+              <ScrambleText
+                text="arsenal."
+                initialText="アーセナル。"
+                delay={500}
+              />
+            </em>
           </div>
           <div className="skills-count">12 WEAPONS — TECH STACK</div>
         </div>

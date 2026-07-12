@@ -4,22 +4,13 @@ import { useScrollReveal } from "./hooks/useScrollReveal";
 import { useParallax } from "./hooks/useParallax";
 import { useMagnet } from "./hooks/useMagnet";
 
-import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Skills from "./components/Skills";
 import Projects from "./components/Projects";
-import Education from "./components/Education";
 import Contact from "./components/Contact";
 
-const SECTION_IDS = [
-  "home",
-  "about",
-  "skills",
-  "projects",
-  "education",
-  "contact",
-];
+const SECTION_IDS = ["home", "about", "skills", "projects", "contact"];
 
 export default function App() {
   const rootRef = useRef(null);
@@ -69,23 +60,19 @@ export default function App() {
       <div
         ref={rootRef}
         style={{
-          background: "var(--bg)",
+          position: "relative",
+          zIndex: 1,
+          background: "transparent",
           color: "var(--ink)",
           fontFamily: "'Space Mono', monospace",
           overflowX: "hidden",
-          transition: "background 0.6s ease, color 0.6s ease",
+          transition: "color 0.6s ease",
         }}
       >
-        <Navbar
-          themeGlyph={themeGlyph}
-          toggleTheme={toggleTheme}
-          activeSection={activeSection}
-        />
-        <Hero />
+        <Hero toggleTheme={toggleTheme} themeGlyph={themeGlyph} />
         <About />
         <Skills />
         <Projects />
-        <Education />
         <Contact />
       </div>
     </>

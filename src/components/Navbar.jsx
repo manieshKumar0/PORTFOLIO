@@ -5,16 +5,12 @@ const NAV_ITEMS = [
   "ABOUT",
   "SKILLS",
   "PROJECTS",
-  "EDUCATION",
   "CONTACT",
 ];
 
-export default function Navbar({ themeGlyph, toggleTheme, activeSection }) {
+export default function Navbar({ activeSection }) {
   return (
     <nav className="navbar">
-      <a href="#home" className="navbar-logo">
-        真 MANIESH
-      </a>
       <div className="navbar-links nav-links">
         {NAV_ITEMS.map((item) => (
           <a
@@ -26,14 +22,6 @@ export default function Navbar({ themeGlyph, toggleTheme, activeSection }) {
             {item}
           </a>
         ))}
-        <button
-          className="theme-toggle"
-          onClick={toggleTheme}
-          data-mag="1"
-          title="Toggle light / dark"
-        >
-          {themeGlyph}
-        </button>
       </div>
     </nav>
   );

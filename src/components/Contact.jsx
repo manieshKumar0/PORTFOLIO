@@ -1,8 +1,15 @@
-import { socials } from '../data/portfolioData';
-import { FaGithub, FaInstagram, FaRedditAlien, FaLinkedinIn, FaDiscord } from 'react-icons/fa';
-import { FaXTwitter } from 'react-icons/fa6';
-import { SiGmail, SiLeetcode, SiHackerrank } from 'react-icons/si';
-import './Contact.css';
+import { socials } from "../data/portfolioData";
+import ScrambleText from "./ScrambleText";
+import {
+  FaGithub,
+  FaInstagram,
+  FaRedditAlien,
+  FaLinkedinIn,
+  FaDiscord,
+} from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
+import { SiGmail, SiLeetcode, SiHackerrank } from "react-icons/si";
+import "./Contact.css";
 
 const ICON_MAP = {
   github: FaGithub,
@@ -32,24 +39,31 @@ export default function Contact() {
           LET'S BUILD
         </div>
         <div className="contact-cta-italic" data-reveal="200">
-          something that sees.
+          something{" "}
+          <span style={{ color: "var(--accent)" }}>
+            <ScrambleText
+              text="together."
+              initialText="トゥギャザー。"
+              delay={500}
+            />
+          </span>
         </div>
 
         {/* Buttons */}
         <div className="contact-buttons" data-reveal="300">
           <a
-            href="mailto:hello@maniesh.dev"
+            href="mailto:manieshkumarr0@gmail.com"
             className="contact-btn-primary"
             data-mag="1"
           >
-            HELLO@MANIESH.DEV ↗
+            manieshkumarr0@gmail.com ↗
           </a>
           <a
-            href="tel:+9770000000000"
+            href="tel:+917261064996"
             className="contact-btn-secondary"
             data-mag="1"
           >
-            +977-98XXXXXXXX
+            +91-7261064996
           </a>
         </div>
 
@@ -64,7 +78,7 @@ export default function Contact() {
                 className="social-circle"
                 data-mag="1"
                 title={s.label}
-                target={s.href.startsWith('mailto') ? undefined : '_blank'}
+                target={s.href.startsWith("mailto") ? undefined : "_blank"}
                 rel="noopener noreferrer"
               >
                 {Icon && <Icon />}
@@ -75,7 +89,7 @@ export default function Contact() {
 
         {/* Footer */}
         <div className="footer-bar">
-          <span>© 2026 MANIESH — 真</span>
+          <span className="footer-logo">© 2026 — 真 MANIESH</span>
           <span className="footer-status">
             <span className="footer-dot" />
             OPEN TO WORK

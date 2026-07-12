@@ -175,10 +175,6 @@ img {
 
 /* ═══════════ RESPONSIVE ═══════════ */
 @media (max-width: 1024px) {
-  .about-grid {
-    grid-template-columns: 1fr !important;
-    gap: 50px !important;
-  }
   .projects-card {
     grid-template-columns: 1fr !important;
     gap: 40px !important;
@@ -211,9 +207,5 @@ img {
 @media (max-width: 480px) {
   .skills-grid {
     grid-template-columns: 1fr !important;
-  }
-  .stats-row {
-    flex-direction: column !important;
-    gap: 32px !important;
   }
 }

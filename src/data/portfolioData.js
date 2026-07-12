@@ -19,10 +19,10 @@ export const projects = [
   {
     num: '01',
     dir: 'ltr',
-    title: 'PROJECT ONE',
-    tag1: 'COMPUTER VISION',
-    tag2: 'PYTORCH',
-    desc: 'Placeholder — one or two sentences on what this project does, the model behind it, and the result it shipped.',
+    title: 'INFINITY',
+    tag1: 'KNOWLEDGE PLATFORM',
+    tag2: 'AI / ML',
+    desc: 'A comprehensive knowledge platform designed to push the boundaries of intelligent systems and learning, bridging human intuition and machine perception.',
     link: '#',
     image: '/assets/project-cv.png',
   },
@@ -58,34 +58,16 @@ export const projects = [
   },
 ];
 
-export const education = [
-  {
-    years: '20XX — 20XX',
-    title: 'B.Sc. Computer Science (placeholder)',
-    place: 'UNIVERSITY NAME — CITY',
-    desc: 'Placeholder — focus areas, thesis, honors.',
-    delay: 0,
-  },
-  {
-    years: '20XX — 20XX',
-    title: 'ML Specialization (placeholder)',
-    place: 'INSTITUTE / PLATFORM',
-    desc: 'Placeholder — coursework, capstone project.',
-    delay: 100,
-  },
-  {
-    years: '20XX',
-    title: 'Certification (placeholder)',
-    place: 'ISSUER',
-    desc: 'Placeholder — what it covered.',
-    delay: 200,
-  },
-];
+export const aboutData = {
+  degree: 'B.Tech in Computer Science',
+  college: 'Quantum University Roorkee',
+  years: 'Expected 2028',
+};
 
 export const stats = [
-  { value: 3, label: 'YEARS OF ML' },
-  { value: 12, label: 'PROJECTS SHIPPED' },
-  { value: 20, label: 'MODELS TRAINED' },
+  { value: 3, label: 'YEARS OF EXP' },
+  { value: 10, label: 'PROJECTS SHIPPED' },
+  { value: 2, label: 'MODELS DEPLOYED' },
 ];
 
 export const skillBars = [
@@ -96,15 +78,15 @@ export const skillBars = [
 ];
 
 export const socials = [
-  { icon: 'github', href: '#', label: 'GitHub' },
-  { icon: 'instagram', href: '#', label: 'Instagram' },
-  { icon: 'reddit', href: '#', label: 'Reddit' },
-  { icon: 'gmail', href: 'mailto:hello@maniesh.dev', label: 'Gmail' },
-  { icon: 'linkedin', href: '#', label: 'LinkedIn' },
-  { icon: 'twitter', href: '#', label: 'X / Twitter' },
+  { icon: 'github', href: 'https://github.com/manieshKumar0', label: 'GitHub' },
+  { icon: 'instagram', href: 'https://www.instagram.com/manieshkumar0?utm_source=qr&igsh=MXM3N2syZ2FrdHVmdg==', label: 'Instagram' },
+  { icon: 'reddit', href: 'https://www.reddit.com/u/manieshKumar0/s/If0hHZkH8m', label: 'Reddit' },
+  { icon: 'gmail', href: 'mailto:manieshkumarr0@gmail.com', label: 'Gmail' },
+  { icon: 'linkedin', href: 'https://www.linkedin.com/in/manieshkumar0?utm_source=share_via&utm_content=profile&utm_medium=member_android', label: 'LinkedIn' },
+  { icon: 'twitter', href: 'https://x.com/the_maniesh', label: 'X / Twitter' },
   { icon: 'discord', href: '#', label: 'Discord' },
-  { icon: 'leetcode', href: '#', label: 'LeetCode' },
-  { icon: 'hackerrank', href: '#', label: 'HackerRank' },
+  { icon: 'leetcode', href: 'https://leetcode.com/u/Maniesh_Kumar/', label: 'LeetCode' },
+  { icon: 'hackerrank', href: 'https://www.hackerrank.com/profile/25S70158', label: 'HackerRank' },
 ];
 
 export const marqueeItems = [
